@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid al-Adha - Eid Mubarak</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #020617 0%, #0a1628 20%, #0f1d3d 50%, #0a1a3a 80%, #050a1f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Night Sky Background */
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Crescent Moon */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: -25px 25px 0 10px #ffd700;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* Mosque Silhouette */
+        .mosque {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 250' preserveAspectRatio='none'%3E%3Cpath fill='%23020510' d='M0,250 L0,180 Q40,180 40,150 L40,130 Q40,110 60,110 L70,110 Q90,110 90,130 L90,150 Q90,180 130,180 L130,160 Q130,130 160,130 L175,130 Q205,130 205,160 L205,180 L250,180 L250,140 Q250,110 280,110 L290,110 Q320,110 320,140 L320,180 L370,180 L370,150 Q370,120 400,120 L415,120 Q445,120 445,150 L445,180 L490,180 L490,70 Q490,30 530,30 Q570,30 570,70 L570,180 L620,180 L620,150 Q620,120 650,120 L665,120 Q695,120 695,150 L695,180 L750,180 L750,140 Q750,110 780,110 L790,110 Q820,110 820,140 L820,180 L870,180 L870,160 Q870,130 900,130 L915,130 Q945,130 945,160 L945,180 L990,180 L990,150 Q990,120 1020,120 L1030,120 Q1060,120 1060,150 L1060,180 L1110,180 L1110,160 Q1110,130 1140,130 L1150,130 Q1180,130 1180,160 L1180,180 L1200,180 L1200,250 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+            background-size: 100% 100%;
+            opacity: 0.8;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Sheep Illustration */
+        .sheep {
+            position: fixed;
+            bottom: 200px;
+            left: 8%;
+            width: 90px;
+            height: 70px;
+            opacity: 0.5;
+            animation: sheepFloat 4s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .sheep svg {
+            width: 100%;
+            height: 100%;
+            fill: #0d1f3d;
+        }
+
+        @keyframes sheepFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Landing Section */
+        .landing {
+            text-align: center;
+            padding: 120px 20px 60px;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .eid-headline {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.6),
+                0 0 40px rgba(255, 215, 0, 0.4),
+                0 0 80px rgba(255, 215, 0, 0.2);
+            animation: glowPulse 2.5s ease-in-out infinite alternate;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glowPulse {
+            from { 
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4), 0 0 80px rgba(255, 215, 0, 0.2);
+                transform: scale(1);
+            }
+            to { 
+                text-shadow: 0 0 30px rgba(255, 215, 0, 0.9), 0 0 60px rgba(255, 215, 0, 0.6), 0 0 100px rgba(255, 215, 0, 0.4);
+                transform: scale(1.02);
+            }
+        }
+
+        .eid-sub {
+            font-size: 1.8rem;
+            color: #e8d5b7;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: fadeIn 2s ease-in 0.5s both;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInUp 2s ease-out 0.6s both;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-title {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .content-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #e0e0e0;
+            text-align: center;
+        }
+
+        /* Personal Greeting Section */
+        .greeting-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            text-align: center;
+            animation: fadeInUp 2s ease-out 0.8s both;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            padding: 15px 25px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1.1rem;
+            width: 280px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #0a0e27;
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ff6b6b, #ffd700);
+            color: #0a0e27;
+        }
+
+        .btn-red:hover {
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.6);
+        }
+
+        .personal-greeting {
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-top: 25px;
+            min-height: 50px;
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Action Buttons Section */
+        .actions-section {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            animation: fadeIn 2s ease-in 1s both;
+        }
+
+        .btn-large {
+            padding: 18px 45px;
+            font-size: 1.2rem;
+        }
+
+        /* Takbir Display */
+        .takbir-display {
+            text-align: center;
+            margin: 30px 0;
+            min-height: 80px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .takbir-arabic {
+            font-size: 2.4rem;
+            color: #ffd700;
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            direction: rtl;
+            line-height: 1.8;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Footer Message */
+        .footer-message {
+            text-align: center;
+            padding: 50px 30px;
+            margin-top: 50px;
+            margin-bottom: 280px;
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInUp 2s ease-out 1.2s both;
+        }
+
+        .footer-message p {
+            font-size: 1.4rem;
+            color: #e8d5b7;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .footer-message .sender {
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .eid-headline {
+                font-size: 3.2rem;
+            }
+            .eid-sub {
+                font-size: 1.3rem;
+            }
+            .moon {
+                width: 70px;
+                height: 70px;
+                top: 30px;
+                right: 30px;
+                box-shadow: -15px 15px 0 6px #ffd700;
+            }
+            .sheep {
+                width: 60px;
+                height: 50px;
+                bottom: 180px;
+            }
+            .content-section, .greeting-section {
+                padding: 25px;
+            }
+            input[type="text"] {
+                width: 100%;
+            }
+            .personal-greeting {
+                font-size: 1.6rem;
+            }
+            .takbir-arabic {
+                font-size: 1.6rem;
+            }
+            .content-title {
+                font-size: 1.6rem;
+            }
+            .content-text {
+                font-size: 1rem;
+            }
+            .footer-message {
+                margin-bottom: 200px;
+            }
+            .footer-message p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .eid-headline {
+                font-size: 2.4rem;
+            }
+            .btn-large {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+            .landing {
+                padding: 80px 15px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky" id="nightSky">
+        <div class="moon"></div>
+    </div>
+
+    <!-- Mosque Silhouette -->
+    <div class="mosque"></div>
+
+    <!-- Sheep Illustration -->
+    <div class="sheep">
+        <svg viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="50" cy="48" rx="38" ry="28" fill="#0d1f3d"/>
+            <circle cx="28" cy="38" r="14" fill="#0d1f3d"/>
+            <circle cx="45" cy="32" r="16" fill="#0d1f3d"/>
+            <circle cx="68" cy="35" r="15" fill="#0d1f3d"/>
+            <circle cx="80" cy="45" r="13" fill="#0d1f3d"/>
+            <circle cx="22" cy="52" r="12" fill="#0d1f3d"/>
+            <circle cx="38" cy="60" r="13" fill="#0d1f3d"/>
+            <circle cx="60" cy="60" r="14" fill="#0d1f3d"/>
+            <!-- Head -->
+            <ellipse cx="18" cy="42" rx="14" ry="18" fill="#0d1f3d"/>
+            <!-- Ears -->
+            <ellipse cx="6" cy="36" rx="7" ry="4" fill="#0d1f3d" transform="rotate(-25 6 36)"/>
+            <ellipse cx="30" cy="36" rx="7" ry="4" fill="#0d1f3d" transform="rotate(25 30 36)"/>
+            <!-- Legs -->
+            <rect x="22" y="68" width="5" height="14" rx="2" fill="#0d1f3d"/>
+            <rect x="38" y="70" width="5" height="14" rx="2" fill="#0d1f3d"/>
+            <rect x="55" y="70" width="5" height="14" rx="2" fill="#0d1f3d"/>
+            <rect x="72" y="68" width="5" height="14" rx="2" fill="#0d1f3d"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <!-- Landing Section -->
+        <div class="landing">
+            <div class="decoration">🌙 ✨ 🕌</div>
+            <h1 class="eid-headline">Eid Mubarak 🎉</h1>
+            <p class="eid-sub">Eid al-Adha 2026</p>
+            <div class="decoration">🐑 ✨ 🌙</div>
+        </div>
+
+        <!-- Eid al-Adha ni nini? -->
+        <div class="content-section">
+            <h2 class="content-title">🌙 Eid al-Adha ni nini?</h2>
+            <p class="content-text">
+                Eid al-Adha ni sikukuu kubwa ya Waislamu inayoadhimishwa duniani kote. Sikukuu hii pia hujulikana kama Sikukuu ya Kuchinja na inatukumbusha utiifu wa Nabii Ibrahim (AS) kwa Mwenyezi Mungu.
+            </p>
+        </div>
+
+        <!-- Qurbani ni nini? -->
+        <div class="content-section">
+            <h2 class="content-title">🐑 Qurbani ni nini?</h2>
+            <p class="content-text">
+                Qurbani ni ibada ya kuchinja mnyama kama mbuzi, kondoo, ng'ombe au ngamia kwa ajili ya kumshukuru Mwenyezi Mungu na kumkumbuka Nabii Ibrahim (AS).
+            </p>
+        </div>
+
+        <!-- Personal Greeting -->
+        <div class="greeting-section">
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Andika jina lako..." value="Name">
+                <button class="btn btn-gold" id="btnGreeting">Tengeneza Salam</button>
+            </div>
+            <div class="personal-greeting" id="personalGreeting"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-section">
+            <button class="btn btn-gold btn-large" id="btnTakbir">🔊 Cheza Takbira</button>
+            <button class="btn btn-red btn-large" id="btnCelebrate">🎊 Sherehekea</button>
+        </div>
+
+        <!-- Takbir Display -->
+        <div class="takbir-display" id="takbirDisplay"></div>
+
+        <!-- Footer Message -->
+        <div class="footer-message">
+            <p>"Mr noone anakutakia kheri ya Eid Al Adha! Mwenye Mungu akubariki wewe na familia yako na awape afya njema na furaha isiyo isha."</p>
+            <div class="sender">— Mr noone 🌙</div>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const sky = document.getElementById('nightSky');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 65 + '%';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                sky.appendChild(star);
+            }
+        }
+
+        // Create Firework Explosion
+        function createFirework(x, y) {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffe66d', '#ff8c42', '#9b59b6', '#e74c3c', '#f39c12', '#ffffff'];
+            const particleCount = 35;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = Math.random() * 120 + 60;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.transition = 'all 1.2s ease-out';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px) scale(0)`;
+                    particle.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => particle.remove(), 1200);
+            }
+        }
+
+        // Auto Fireworks on Load
+        function autoFireworks() {
+            const positions = [
+                {x: window.innerWidth * 0.2, y: window.innerHeight * 0.2},
+                {x: window.innerWidth * 0.5, y: window.innerHeight * 0.15},
+                {x: window.innerWidth * 0.8, y: window.innerHeight * 0.25},
+                {x: window.innerWidth * 0.35, y: window.innerHeight * 0.3},
+                {x: window.innerWidth * 0.65, y: window.innerHeight * 0.2}
+            ];
+            
+            positions.forEach((pos, index) => {
+                setTimeout(() => createFirework(pos.x, pos.y), index * 500);
+            });
+        }
+
+        // Confetti Celebration
+        function celebrate() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffffff', '#ff8c42', '#9b59b6', '#e74c3c', '#f39c12'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 12 + 5;
+                confetti.style.width = size + 'px';
+                confett
